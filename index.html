@@ -20,7 +20,7 @@
             background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(5,5,5,1) 100%);
         }
 
-        .car-card:hover .car-image {
+        .car-card:hover .car-image, .shop-card:hover .product-image {
             transform: scale(1.05);
         }
 
@@ -60,15 +60,38 @@
         .stat-card {
             border-left: 1px solid rgba(0, 212, 255, 0.3);
         }
+
+        /* Shop Specific Styles */
+        .shop-card {
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+        .shop-card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            background: #111111;
+        }
     </style>
 </head>
 <body>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-center items-center">
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <div class="text-2xl font-black tracking-tighter uppercase italic">
                 Happle<span class="accent-text">Motorsports</span>
+            </div>
+            <div class="hidden md:flex gap-12 text-[10px] font-black uppercase tracking-[0.2em] text-white/60">
+                <a href="#" class="hover:text-white transition">Builds</a>
+                <a href="#engineering" class="hover:text-white transition">Engineering</a>
+                <a href="#shop" class="hover:text-white transition">Performance Parts</a>
+                <a href="#" class="hover:text-white transition">Workshop</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="absolute -top-2 -right-2 bg-[#00d4ff] text-black text-[8px] font-black w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -101,9 +124,9 @@
                 <button class="btn-primary px-12 py-5 rounded-sm font-black uppercase tracking-[0.2em] text-xs">
                     Start a Commission
                 </button>
-                <button class="px-12 py-5 border border-white/10 rounded-sm font-black uppercase tracking-[0.2em] text-xs hover:bg-white/5 transition-all">
-                    Tour the Workshop
-                </button>
+                <a href="#shop" class="px-12 py-5 border border-white/10 rounded-sm font-black uppercase tracking-[0.2em] text-xs hover:bg-white/5 transition-all flex items-center justify-center">
+                    Performance Shop
+                </a>
             </div>
         </div>
     </section>
@@ -218,8 +241,121 @@
         </div>
     </section>
 
+    <!-- Ecommerce / Performance Parts Section -->
+    <section id="shop" class="py-32 px-6 bg-[#080808] border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
+                <div>
+                    <h3 class="accent-text text-xs font-black uppercase tracking-[0.5em] mb-4">Precision Components</h3>
+                    <h2 class="text-5xl md:text-7xl font-black italic uppercase leading-none text-white">Performance <br/>Shop</h2>
+                </div>
+                <p class="max-w-md text-gray-500 text-xs font-bold uppercase tracking-widest leading-loose">
+                    The same grade-A materials used in our master builds, now available for your personal project. Limited run production.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="shop-card group flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-[#111] flex items-center justify-center p-12">
+                        <div class="absolute top-4 right-4 z-10">
+                            <span class="bg-[#00d4ff] text-black text-[8px] font-black px-2 py-1 uppercase tracking-tighter">In Stock</span>
+                        </div>
+                        <!-- SVG Placeholder for Product -->
+                        <svg class="product-image w-full h-full text-white/20 group-hover:text-[#00d4ff]/40 transition-all duration-700" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+                            <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2" />
+                            <path d="M50 20 L50 80 M20 50 L80 50" stroke="currentColor" stroke-width="1" />
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-2">Wheels & Unsprung</p>
+                        <h4 class="text-lg font-black italic uppercase mb-2">HMX-01 Forged Monoblock</h4>
+                        <p class="text-gray-400 text-[10px] mb-6 leading-relaxed">Aerospace-grade 6061-T6 aluminum. Ultra-lightweight 19" configuration.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-black accent-text">$1,850<span class="text-[10px] text-gray-500 ml-1 italic">/ea</span></span>
+                            <button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#00d4ff] hover:text-black transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="shop-card group flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-[#111] flex items-center justify-center p-12">
+                        <svg class="product-image w-full h-full text-white/20 group-hover:text-[#00d4ff]/40 transition-all duration-700" viewBox="0 0 100 100">
+                            <rect x="20" y="30" width="60" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="1" />
+                            <path d="M30 30 V20 M70 30 V20 M20 40 H10 M80 40 H90" stroke="currentColor" stroke-width="1" />
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-2">Exhaust Systems</p>
+                        <h4 class="text-lg font-black italic uppercase mb-2">Titanium Valvetronic Kit</h4>
+                        <p class="text-gray-400 text-[10px] mb-6 leading-relaxed">Full Grade 5 Titanium construction. Bluetooth-controlled bypass valves.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-black accent-text">$4,200</span>
+                            <button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#00d4ff] hover:text-black transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="shop-card group flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-[#111] flex items-center justify-center p-12">
+                        <div class="absolute top-4 right-4 z-10">
+                            <span class="bg-white/10 text-white text-[8px] font-black px-2 py-1 uppercase tracking-tighter">Low Stock</span>
+                        </div>
+                        <svg class="product-image w-full h-full text-white/20 group-hover:text-[#00d4ff]/40 transition-all duration-700" viewBox="0 0 100 100">
+                            <path d="M20 20 L80 20 L75 80 L25 80 Z" fill="none" stroke="currentColor" stroke-width="1" />
+                            <path d="M30 30 H70 M35 45 H65 M40 60 H60" stroke="currentColor" stroke-width="1" opacity="0.3" />
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-2">Aero Dynamics</p>
+                        <h4 class="text-lg font-black italic uppercase mb-2">Carbon Fiber Splitter V2</h4>
+                        <p class="text-gray-400 text-[10px] mb-6 leading-relaxed">Dry carbon autoclave process. Increases front downforce by 12%.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-black accent-text">$1,250</span>
+                            <button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#00d4ff] hover:text-black transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="shop-card group flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-[#111] flex items-center justify-center p-12">
+                        <svg class="product-image w-full h-full text-white/20 group-hover:text-[#00d4ff]/40 transition-all duration-700" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 5" />
+                            <path d="M40 40 L60 60 M60 40 L40 60" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-2">Braking</p>
+                        <h4 class="text-lg font-black italic uppercase mb-2">Carbon Ceramic Rotors</h4>
+                        <p class="text-gray-400 text-[10px] mb-6 leading-relaxed">Extreme thermal stability. Zero brake fade under race conditions.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-xl font-black accent-text">$8,900<span class="text-[10px] text-gray-500 ml-1 italic">/set</span></span>
+                            <button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-[#00d4ff] hover:text-black transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center">
+                <button class="text-[10px] font-black uppercase tracking-[0.4em] px-10 py-5 border border-white/10 hover:border-[#00d4ff] transition-all">View All Parts (142)</button>
+            </div>
+        </div>
+    </section>
+
     <!-- Engineering Content -->
-    <section class="py-32 px-6 bg-white text-black relative">
+    <section id="engineering" class="py-32 px-6 bg-white text-black relative">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-24">
             <div class="flex-1 w-full">
                 <div class="w-full h-[600px] bg-gray-50 border border-gray-200 rounded-sm overflow-hidden flex flex-col items-center justify-center relative shadow-2xl p-20">
@@ -296,7 +432,7 @@
                     <h5 class="font-black uppercase tracking-[0.4em] text-[9px] mb-8 text-white/30">Workshop</h5>
                     <ul class="text-gray-500 space-y-5 text-[11px] font-bold uppercase tracking-widest">
                         <li><a href="#" class="hover:text-[#00d4ff] transition">Our Philosophy</a></li>
-                        <li><a href="#" class="hover:text-[#00d4ff] transition">Master Builders</a></li>
+                        <li><a href="#shop" class="hover:text-[#00d4ff] transition">Performance Parts</a></li>
                         <li><a href="#" class="hover:text-[#00d4ff] transition">Archives</a></li>
                     </ul>
                 </div>
@@ -304,7 +440,7 @@
                     <h5 class="font-black uppercase tracking-[0.4em] text-[9px] mb-8 text-white/30">Contact</h5>
                     <ul class="text-gray-500 space-y-5 text-[11px] font-bold uppercase tracking-widest">
                         <li><a href="mailto:Info@happlemotorsports.biz" class="hover:text-[#00d4ff] transition">Build Inquiry</a></li>
-                        <li><a href="mailto:Info@happlemotorsports.biz" class="hover:text-[#00d4ff] transition lowercase">Info@happlemotorsports.biz</a></li>
+                        <li><a href="mailto:Info@happlemotorsports.biz" class="hover:text-[#00d4ff] transition lowercase text-white/40 italic">Info@happlemotorsports.biz</a></li>
                     </ul>
                 </div>
             </div>
@@ -327,7 +463,7 @@
         window.addEventListener('scroll', () => {
             const nav = document.querySelector('nav');
             if (window.scrollY > 50) {
-                nav.style.padding = '12px 0';
+                nav.style.padding = '8px 0';
                 nav.style.background = 'rgba(5, 5, 5, 0.95)';
             } else {
                 nav.style.padding = '16px 0';
@@ -345,9 +481,19 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.car-card').forEach(el => {
+        document.querySelectorAll('.car-card, .shop-card').forEach(el => {
             el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
             observer.observe(el);
+        });
+
+        // Simple smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
         });
     </script>
 </body>
